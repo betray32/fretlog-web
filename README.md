@@ -33,3 +33,7 @@ The [reference](docs/REFERENCE.md) covers storage, exports and the project layou
 Fretlog belongs to a family of tools for musicians, together with [Tensora](https://github.com/betray32/TensoraSimpleHtml) for string tension and [Pulsora](https://github.com/betray32/pulsora) for practice.
 
 Fretlog is not affiliated with any string maker. Brand names belong to their owners.
+
+## License
+
+Released under the [MIT License](LICENSE).
