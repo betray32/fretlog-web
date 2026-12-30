@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f0ff">
+<meta name="description" content="Fretlog by Vespernode: a setup diary for your guitars. Strings, tuning, action and relief, dated.">
+<title>Fretlog · Guitar setup diary</title>
+<link rel="icon" href="assets/favicon.svg?v=20261121b" type="image/svg+xml">
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/looks.css"><link rel="stylesheet" href="assets/css/doki-bar.css"><link rel="stylesheet" href="assets/css/language-popover.css"><link rel="stylesheet" href="assets/css/typography.css"></head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#">
+    <span class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32">
+        <path d="M7.5 8.5 16 24.5 24.5 8.5" stroke="var(--accent)" stroke-width="3"/>
+        <path d="M5 27h22" stroke="var(--line-2)" stroke-width="1.6"/>
+        <circle cx="8" cy="27" r="1.6" fill="var(--gold)"/><circle cx="16" cy="27" r="1.6" fill="var(--gold)"/><circle cx="24" cy="27" r="1.6" fill="var(--gold)"/>
+      </svg>
+    </span>
+    <span class="logo-text"><strong data-app></strong><small>by Vespernode · Musical Engineering Tools</small></span>
+  </a>
+  <div class="top-status"><span class="status-dot" id="statusDot"></span><span id="statusText"></span></div>
+  <div class="display-controls">
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button class="lang" type="button" data-lang="en" title="English"><svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#fff"/><g fill="#b22234"><rect width="20" height="1.08"/><rect y="2.15" width="20" height="1.08"/><rect y="4.3" width="20" height="1.08"/><rect y="6.46" width="20" height="1.08"/><rect y="8.6" width="20" height="1.08"/><rect y="10.77" width="20" height="1.08"/><rect y="12.92" width="20" height="1.08"/></g><rect width="9" height="7.5" fill="#3c3b6e"/></svg><span>EN</span></button>
+    <button class="lang" type="button" data-lang="es" title="Español"><svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#c60b1e"/><rect y="3.5" width="20" height="7" fill="#ffc400"/></svg><span>ES</span></button>
+    <button class="lang" type="button" data-lang="pt" title="Português"><svg class="flag" viewBox="0 0 20 14" aria-hidden="true"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18 7 10 12.4 2 7Z" fill="#ffdf00"/><circle cx="10" cy="7" r="3" fill="#002776"/></svg><span>PT</span></button>
+  </div>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">☾</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero reveal">
+    <div class="eyebrow"><span></span><b data-i18n="hero.eyebrow" style="font-weight:inherit"></b></div>
+    <h1 data-i18n-html="hero.title"></h1>
+    <p data-i18n="hero.text"></p>
+  </section>
+
+  <!-- First run -->
+  <section class="panel empty reveal" id="welcome" hidden>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="48" rx="6" stroke="var(--line-2)" stroke-width="2"/><path d="M22 22h20M22 32h20M22 42h12" stroke="var(--accent)" stroke-width="2.5"/><circle cx="44" cy="44" r="3" fill="var(--gold)"/></svg>
+    <h3 data-i18n="welcome.title"></h3>
+    <p data-i18n="welcome.text"></p>
+    <div class="row">
+      <button class="btn primary" type="button" data-act="add-guitar" data-i18n="btn.addGuitar"></button>
+      <button class="btn" type="button" id="demoBtn" data-i18n="btn.demo"></button>
+    </div>
+  </section>
+
+  <div class="workspace" id="workspace" hidden>
+    <aside class="side-column">
+      <section class="summary reveal" style="animation-delay:.08s">
+        <div class="summary-heading"><span class="status-dot"></span><span data-i18n="summary.heading"></span></div>
+        <div class="total-label"><span data-i18n="summary.since"></span> <button class="help" type="button" data-i18n-aria="aria.help" data-tip-key="tip.since">?</button></div>
+        <div class="total"><b id="daysNum" style="font-weight:300">0</b><span id="daysUnit"></span></div>
+        <p id="daysSub"></p>
+        <dl class="now-list" id="nowList"></dl>
+        <button class="btn primary big" type="button" data-act="add-entry" data-i18n="btn.newEntry"></button>
+      </section>
+    </aside>
+
+    <div class="main-column">
+      <section class="panel reveal guitars-panel" style="animation-delay:.1s">
+        <div class="section-heading">
+          <div><span class="step">01</span><h2 data-i18n="guitars.title"></h2></div>
+          <button class="btn sm add-guitar" type="button" data-act="add-guitar" data-i18n="btn.addGuitarPlus"></button>
+        </div>
+        <div class="guitar-list" id="guitarList"></div>
+      </section>
+
+      <section class="panel reveal" style="animation-delay:.14s">
+        <div class="section-heading">
+          <div><span class="step">02</span><h2 data-i18n="history.title"></h2></div>
+          <span class="muted small" id="historyCount"></span>
+        </div>
+        <div id="history"></div>
+      </section>
+
+      <section class="panel reveal" style="animation-delay:.2s">
+        <div class="section-heading">
+          <div><span class="step">03</span>
+            <div class="tabs" role="tablist">
+              <button type="button" role="tab" id="tabCalendar" data-view="calendar" aria-controls="calBox" data-i18n="tab.calendar"></button>
+              <button type="button" role="tab" id="tabChart" data-view="chart" aria-controls="chartBox" data-i18n="tab.chart"></button>
+            </div>
+          </div>
+          <div class="cal-nav" id="calNav">
+            <button class="cal-arrow" type="button" data-cal="prev" data-i18n-aria="cal.prev">‹</button>
+            <div class="cal-pick">
+              <button type="button" class="cal-title" id="calTitle" aria-haspopup="dialog" aria-expanded="false" aria-controls="calPop" data-i18n-tipkey="cal.pick"></button>
+              <div class="cal-pop" id="calPop" role="dialog" data-i18n-aria="cal.pick" hidden></div>
+            </div>
+            <button class="cal-arrow" type="button" data-cal="next" data-i18n-aria="cal.next">›</button>
+            <button class="btn sm ghost" type="button" data-cal="today" data-i18n="cal.today"></button>
+          </div>
+          <div class="seg" id="metricSeg" role="group"></div>
+        </div>
+        <div id="calBox" role="tabpanel" aria-labelledby="tabCalendar"></div>
+        <div id="chartBox" role="tabpanel" aria-labelledby="tabChart"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Backup: file autosave, import and exports. Always visible so a file can be opened on first run. -->
+  <section class="panel backup reveal" style="animation-delay:.24s">
+    <div class="section-heading"><div><span class="step">04</span><h2 data-i18n="backup.title"></h2></div><span class="muted small" data-i18n="backup.subtitle"></span></div>
+    <div class="backup-grid">
+      <div class="backup-card" id="fileCard">
+        <h3 data-i18n="file.heading"></h3>
+        <p id="fileText"></p>
+        <div class="backup-actions" id="fileActions"></div>
+      </div>
+      <div class="backup-card">
+        <h3 data-i18n="export.heading"></h3>
+        <p data-i18n="export.text"></p>
+        <div class="backup-actions">
+          <button class="btn sm" type="button" id="exportBtn" data-tip-key="tip.exportJson">JSON</button>
+          <button class="btn sm" type="button" id="xlsxBtn" data-tip-key="tip.exportXlsx">Excel</button>
+          <button class="btn sm" type="button" id="pdfBtn" data-tip-key="tip.exportPdf">PDF</button>
+          <button class="btn sm ghost" type="button" id="importBtn" data-tip-key="tip.import" data-i18n="btn.import"></button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-main"><span class="footer-brand"><span data-app></span> <span class="muted" data-i18n="footer.tagline"></span></span><span class="muted">VESPERNODE · MUSICAL ENGINEERING TOOLS</span></div>
+    <p class="legal" data-i18n-html="footer.legal"></p>
+  </footer>
+</main>
+
+<!-- Entry dialog -->
+<dialog id="entryDlg" aria-labelledby="entryTitle">
+  <form id="entryForm" novalidate>
+    <div class="dlg-head"><h2 id="entryTitle"></h2><button class="dlg-close" type="button" data-close data-i18n-aria="aria.close">×</button></div>
+    <div class="dlg-body">
+      <p class="dlg-hint" id="entryHint"></p>
+      <fieldset>
+        <legend data-i18n="legend.when"></legend>
+        <div class="grid-2">
+          <div class="field"><label for="fDate" data-i18n="f.date"></label><input type="date" id="fDate" max="2100-12-31" required></div>
+          <div class="field"><label for="fGuitar" data-i18n="f.guitar"></label><select id="fGuitar"></select></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="legend.strings"></legend>
+        <div class="grid-2">
+          <div class="field"><div class="label-row"><label for="fStrings" data-i18n="f.strings"></label><button class="help" type="button" data-i18n-aria="aria.help" data-tip-key="tip.strings">?</button></div><div class="combo"><select id="fStrings"></select><input type="text" id="fStringsOther" maxlength="80" data-i18n-ph="ph.fStringsOther" data-i18n-aria="f.strings" autocomplete="off" hidden></div></div>
+          <div class="field"><div class="label-row"><label for="fGauges" data-i18n="f.gauges"></label><button class="help" type="button" data-i18n-aria="aria.help" data-tip-key="tip.gauges">?</button></div><div class="combo"><select id="fGauges"></select><input type="text" id="fGaugesOther" maxlength="60" data-i18n-ph="ph.fGaugesOther" data-i18n-aria="f.gauges" autocomplete="off" hidden></div></div>
+          <div class="field"><div class="label-row"><label for="fTuning" data-i18n="f.tuning"></label><button class="help" type="button" data-i18n-aria="aria.help" data-tip-key="tip.tuning">?</button></div><div class="combo"><select id="fTuning"></select><input type="text" id="fTuningOther" maxlength="60" data-i18n-ph="ph.fTuningOther" data-i18n-aria="f.tuning" autocomplete="off" hidden></div></div>
+          <label class="check"><input type="checkbox" id="fNew"><span><strong data-i18n="f.new"></strong><small data-i18n="f.newSub"></small></span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-i18n="legend.measures"></legend>
+        <div class="grid-3" id="numFields"></div>
+      </fieldset>
+      <fieldset style="margin-bottom:0">
+        <legend data-i18n="legend.notes"></legend>
+        <div class="field"><textarea id="fNotes" maxlength="1200" data-i18n-ph="ph.notes" data-i18n-aria="legend.notes"></textarea></div>
+      </fieldset>
+    </div>
+    <div class="dlg-foot"><div><button class="btn" type="button" data-close data-i18n="btn.cancel"></button><button class="btn primary" type="submit" data-i18n="btn.saveEntry"></button></div></div>
+  </form>
+</dialog>
+
+<!-- Guitar dialog -->
+<dialog id="guitarDlg" class="small-dlg" aria-labelledby="guitarTitle">
+  <form id="guitarForm" novalidate>
+    <div class="dlg-head"><h2 id="guitarTitle"></h2><button class="dlg-close" type="button" data-close data-i18n-aria="aria.close">×</button></div>
+    <div class="dlg-body">
+      <p class="dlg-hint" data-i18n="guitar.hint"></p>
+      <div class="grid-2">
+        <div class="field span-2"><label for="gName" data-i18n="g.name"></label><input type="text" id="gName" maxlength="40" data-i18n-ph="ph.gName" autocomplete="off" required></div>
+        <div class="field"><label for="gCount" data-i18n="g.count"></label><select id="gCount"><option>6</option><option>7</option><option>8</option><option>12</option><option value="4" data-i18n="g.bass4"></option><option value="5" data-i18n="g.bass5"></option></select></div>
+        <div class="field"><div class="label-row"><label for="gScale" data-i18n="g.scale"></label><button class="help" type="button" data-i18n-aria="aria.help" data-tip-key="tip.scale">?</button></div><input type="text" id="gScale" maxlength="20" placeholder='25.5"' autocomplete="off"></div>
+      </div>
+    </div>
+    <div class="dlg-foot"><button class="btn danger" type="button" id="gDelete" hidden></button><div><button class="btn" type="button" data-close data-i18n="btn.cancel"></button><button class="btn primary" type="submit" data-i18n="btn.save"></button></div></div>
+  </form>
+</dialog>
+
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="report"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/doki-bar.js" data-app="fretlog" data-name="Fretlog"></script><script src="assets/js/looks.js"></script><script src="assets/js/language-popover.js"></script></body>
+</html>
